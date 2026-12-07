@@ -1,66 +1,41 @@
-# Minxing Pang — Academic Website
+# maxpmx.github.io
 
-A compact, dependency-free academic website at https://maxpmx.github.io/.
+My home page, https://maxpmx.github.io/. It is one HTML file and one stylesheet,
+with no build step and no JavaScript.
 
-## Layout
+## Files
 
-The profile and portrait sit beside six sections: Overview, Research, Publications,
-Talks, Education, and Contact. Only the active tab is displayed. On phones, the
-profile becomes a compact header and the tabs stay visible while reading.
+- `index.html` holds all the text. To add a paper or a talk, copy an existing
+  `<li>` and change it. Update the date in the footer and in `sitemap.xml`.
+- `style.css` is the layout. The page has a narrow left margin for the photo
+  and the section names, and a text column. On a phone it becomes one column.
+  Dark mode follows the system setting.
+- `assets/research-overview.svg` is the figure in the Research section, and
+  `assets/research-overview-tall.svg` is the same figure stacked for phones.
+  Both come from `scripts/make_figure.py`:
 
-- Each tab has a shareable URL, such as `/#research` or `/#publications`.
-- Browser Back/Forward restores the selected tab. Older `/#top` and `/#featured`
-  links continue to work.
-- Arrow keys, Home, and End navigate tabs; Enter or Space activates them.
-- Publications support keyword search, category filters, and three papers per page.
-- Research details, awards, mentoring, and skills expand in place.
-- Light/dark appearance follows the system until a preference is selected.
-- Printing includes every section, all publications, and expanded details.
+  ```bash
+  python3 scripts/make_figure.py
+  ```
 
-## Edit content
+  The script needs only the Python standard library. The cells are placed from
+  a fixed random seed, so rerunning it gives the same picture. Colors, labels
+  and the layout of each panel are near the top of each `panel_*` function. If
+  the height of a figure changes, update the `height` attributes in `index.html`.
+- `assets/minxing-pang.jpg` is the portrait on the page, resized from
+  `assets/minxing-pang.png`.
+- `assets/cv.pdf` is the public CV, compiled from `assets/cv-public-source.tex`
+  with `pdflatex`. It leaves out my phone number and my references' addresses.
 
-Most content lives in `site-data.js`, including the profile, research projects,
-publications, presentations, education, awards, mentoring, and skills. Update the
-`lastUpdated` field and the date in `sitemap.xml` when making content changes.
-
-- `index.html`: page structure and static fallback profile.
-- `styles.css`: responsive layout, typography, themes, and print styles.
-- `script.js`: content rendering, accessible tabs, publication filters, and search.
-- `research-figures.js`: shared SVG research schematics and compact project illustrations.
-  Figure colors are defined by the `--fig-*` variables in `styles.css`.
-- `assets/minxing-pang.png`: current portrait, supplied September 2026.
-- `assets/cv.pdf`: public CV; its source is `assets/cv-public-source.tex`.
-
-To replace the portrait, add the new image to `assets/` and update `profileImage`
-in `site-data.js`, the image fallback in `index.html`, and its Open Graph image URL.
-Keep the HTML fallback profile synchronized when updating personal details.
-
-The public website and CV omit the phone number and reference email addresses.
-
-## Preview and verify
-
-No installation or build step is required:
+## Preview
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000. Check the six tabs, direct links, Back/Forward,
-keyboard navigation, publication search/filter/page combinations, expandable
-sections, and both themes at desktop and mobile widths.
-
-```bash
-node --check script.js
-node --check site-data.js
-git diff --check
-```
+Then open http://127.0.0.1:8000.
 
 ## Deploy
 
-GitHub Pages serves the root of the `master` branch of `maxpmx/maxpmx.github.io`.
-Pushing updates to `master` publishes the site. The existing
-`.github/workflows/pages.yml` also deploys this static directory on pushes to
-`master`. No Jekyll or package build is needed.
-
-`netlify.toml` and `vercel.json` are optional configurations for other hosts;
-they are not required for the current GitHub Pages deployment.
+GitHub Pages serves the root of the `master` branch, so a push to `master`
+publishes the site.

@@ -1,0 +1,222 @@
+/* maxpmx.github.io
+   One page, two columns: a narrow margin for the photo and the section
+   names, and a text column. The link color is hematoxylin and the hover
+   color is eosin. */
+
+:root {
+  --paper: #fff;
+  --ink: #1b1a20;
+  --soft: #63606b;
+  --rule: #e2dfe7;
+  --link: #47358c;
+  --hover: #c2437f;
+  --margin: 9rem;
+  --gap: 2rem;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18171c;
+    --ink: #e6e3ea;
+    --soft: #a6a2b1;
+    --rule: #38353f;
+    --link: #b9adf3;
+    --hover: #f08fb9;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 112.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
+  line-height: 1.55;
+}
+
+.page {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 3rem;
+}
+
+p { margin: 0 0 0.85rem; }
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+a:hover { color: var(--hover); }
+
+/* name, photo, short bio */
+
+.intro,
+section {
+  display: grid;
+  grid-template-columns: var(--margin) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  border-radius: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.where {
+  margin: 0.3rem 0 1.1rem;
+  color: var(--soft);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.15rem;
+  margin: 1.1rem 0 0;
+  font-size: 0.94rem;
+}
+
+/* sections: the name sits in the margin, the text beside it */
+
+section {
+  margin-top: 2.4rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule);
+}
+
+section > * { grid-column: 2; }
+
+section > h2 {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--soft);
+}
+
+section > :last-child { margin-bottom: 0; }
+
+/* the figure runs across both columns; its legend stays in the text column */
+
+figure {
+  grid-column: 1 / -1;
+  margin: 0.9rem 0 1.5rem;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin: 0.9rem 0 0 calc(var(--margin) + var(--gap));
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+figcaption b { color: var(--ink); }
+
+/* the figure is drawn on white, so in dark mode it gets a sheet of paper */
+@media (prefers-color-scheme: dark) {
+  figure picture {
+    display: block;
+    padding: 0.9rem;
+    background: #fff;
+    border-radius: 3px;
+  }
+  .portrait { filter: brightness(0.92); }
+}
+
+/* lists */
+
+ol, ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.papers li { margin-bottom: 1rem; }
+.papers li:last-child { margin-bottom: 0; }
+.papers .title,
+.papers .by,
+.papers .venue { display: block; }
+.papers .by,
+.papers .venue {
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+.papers .by b {
+  font-weight: normal;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.dated li {
+  display: grid;
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+  column-gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+.dated li:last-child { margin-bottom: 0; }
+.dated .when {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 2.4rem;
+  padding: 1.15rem 0 0 calc(var(--margin) + var(--gap));
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  color: var(--soft);
+}
+footer p { margin: 0; }
+
+/* narrow screens: one column, small photo beside the name */
+
+@media (max-width: 44rem) {
+  html { font-size: 106.25%; }
+  .page { padding: 1.75rem 1.15rem 2.5rem; }
+  .intro, section { display: block; }
+  .portrait {
+    float: right;
+    width: 5.6rem;
+    margin: 0.2rem 0 0.6rem 1rem;
+  }
+  h1 { font-size: 1.8rem; }
+  section > h2 { margin-bottom: 0.6rem; }
+  figcaption, footer { margin-left: 0; padding-left: 0; }
+  figure img { max-width: 28rem; }
+  .dated li { grid-template-columns: 4.9rem minmax(0, 1fr); column-gap: 0.75rem; }
+}
+
+@media print {
+  html { font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  a { color: inherit; }
+  section { break-inside: avoid; }
+  #research { break-inside: auto; }
+}

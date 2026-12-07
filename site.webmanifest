@@ -1,14 +1,14 @@
 {
-  "name": "Minxing Pang Academic Website",
+  "name": "Minxing Pang",
   "short_name": "Minxing Pang",
   "start_url": ".",
-  "display": "standalone",
-  "background_color": "#f8f9fb",
-  "theme_color": "#f8f9fb",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "assets/favicon.svg",
-      "sizes": "64x64",
+      "sizes": "any",
       "type": "image/svg+xml"
     }
   ]

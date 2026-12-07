@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1a3c6e"/>
-  <path d="M12 47V17h8l12 18 12-18h8v30h-8V30L34 45h-4L20 30v17z" fill="#fff"/>
+  <!-- one cell, stained: eosin for the cytoplasm, hematoxylin for the nucleus -->
+  <path d="M33 4c15 0 27 11 27 27S49 60 32 60 4 49 4 33 16 4 33 4Z" fill="#f1b3cf"/>
+  <ellipse cx="29" cy="34" rx="15" ry="12.5" transform="rotate(-24 29 34)" fill="#4a378c"/>
 </svg>
