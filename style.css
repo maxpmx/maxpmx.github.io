@@ -1,222 +1,581 @@
 /* maxpmx.github.io
-   One page, two columns: a narrow margin for the photo and the section
-   names, and a text column. The link color is hematoxylin and the hover
-   color is eosin. */
+
+   Day colors live here. Night colors live in night.css, which the page
+   loads when the system is in dark mode (or when the visitor picks Night).
+   The day palette comes from the H&E stain: hematoxylin violet and eosin
+   pink. The night palette comes from a fluorescence image. */
 
 :root {
-  --paper: #fff;
-  --ink: #1b1a20;
-  --soft: #63606b;
-  --rule: #e2dfe7;
-  --link: #47358c;
-  --hover: #c2437f;
-  --margin: 9rem;
-  --gap: 2rem;
-  color-scheme: light dark;
-}
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --wide: 68rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #18171c;
-    --ink: #e6e3ea;
-    --soft: #a6a2b1;
-    --rule: #38353f;
-    --link: #b9adf3;
-    --hover: #f08fb9;
-  }
+  --bg: #faf9f7;
+  --surface: #ffffff;
+  --ink: #18171d;
+  --soft: #5e5b68;
+  --faint: #8a8794;
+  --rule: #e6e2eb;
+  --accent: #4a35a6;
+  --accent-soft: #efecfa;
+  --hot: #c8356f;
+  --shadow: 0 1px 2px rgb(24 23 29 / 0.05), 0 18px 40px -18px rgb(24 23 29 / 0.2);
+  --stain: none;                /* night.css dims the H&E pictures a little */
+
+  /* figure colors that change with the theme */
+  --plate: #ffffff;
+  --chip: #f3f1f7;
+  --k-tumor: #c2337e; --k-t: #17906a; --k-b: #b07d00; --k-mac: #d6602a; --k-fib: #8a8794; --k-ves: #2a7fc2;
+  --nb-nest: #dc77a6; --nb-border: #eb9c52; --nb-agg: #45b08e; --nb-peri: #6496da; --nb-stroma: #bcb8c7;
+  --p-my: #2f7fb8; --p-er: #d8572a; --p-ly: #2a9d6f; --p-fat: #c08a00; --p-fat-fill: #f2c94c; --p-bone: #6d7180;
+  --d-early: #1d3f8f; --d-hspc: #c4317f; --d-other: #cdcad4; --art: #c9485b; --art-fill: #fbe6e8;
+
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
 
 html {
-  font-size: 112.5%;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", Georgia, serif;
-  line-height: 1.55;
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-.page {
-  max-width: 50rem;
-  margin: 0 auto;
-  padding: 3.5rem 1.5rem 3rem;
-}
-
-p { margin: 0 0 0.85rem; }
+p { margin: 0 0 0.9rem; }
+b { font-weight: 600; }
 
 a {
-  color: var(--link);
+  color: var(--accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+  text-underline-offset: 0.18em;
 }
-a:hover { color: var(--hover); }
+a:hover { color: var(--hot); }
 
-/* name, photo, short bio */
-
-.intro,
-section {
-  display: grid;
-  grid-template-columns: var(--margin) minmax(0, 1fr);
-  column-gap: var(--gap);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.portrait {
-  display: block;
+h2 {
+  margin: 0 0 0.6rem;
+  font: 400 2rem/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+/* ---------- top bar: name, tabs, theme switch */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.5) blur(14px);
+  backdrop-filter: saturate(1.5) blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.top-in {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0.65rem 1.5rem;
+}
+
+.brand {
+  margin-right: auto;
+  font: 400 1.2rem var(--serif);
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { color: var(--ink); }
+
+.tabs {
+  display: flex;
+  gap: 0.1rem;
+  padding: 0.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.tabs a {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  color: var(--soft);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background-color 0.2s;
+}
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { background: var(--ink); color: var(--bg); }
+
+.theme {
+  display: none;                /* shown when the script is there to run it */
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.75rem 0.38rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--soft);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.js .theme { display: inline-flex; }
+.theme:hover { color: var(--ink); }
+.theme svg {
+  display: none;
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme .half { fill: currentColor; stroke: none; }
+[data-pref="auto"] .i-auto,
+[data-pref="light"] .i-light,
+[data-pref="dark"] .i-dark { display: block; }
+
+/* ---------- sections; with the script on, only one shows at a time */
+
+main {
+  flex: 1;
   width: 100%;
-  height: auto;
-  margin-top: 0.5rem;
-  border-radius: 2px;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
 }
+
+.panel { padding-top: 1rem; }
+.js .panel { display: none; }
+.js[data-tab="about"] #about,
+.js[data-tab="research"] #research,
+.js[data-tab="publications"] #publications,
+.js[data-tab="talks"] #talks {
+  display: block;
+  animation: rise 0.5s var(--ease) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+.panel-head {
+  max-width: 46rem;
+  padding: 3rem 0 2rem;
+}
+.lead {
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+.panel-head p:not(.lead) { color: var(--soft); }
+.panel-head p:last-child { margin-bottom: 0; }
+
+/* ---------- about: name, short bio, portrait */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3.5rem;
+  padding: 3.5rem 0 3.25rem;
+}
+.hero-text { max-width: 39rem; }
 
 h1 {
   margin: 0;
-  font-size: 2.1rem;
-  font-weight: normal;
-  line-height: 1.15;
+  font: 400 clamp(2.7rem, 6.2vw, 4.3rem)/1.04 var(--serif);
+  letter-spacing: -0.018em;
 }
-
-.where {
-  margin: 0.3rem 0 1.1rem;
+.role {
+  margin: 0.7rem 0 1.5rem;
   color: var(--soft);
+  font-size: 1.05rem;
 }
+.hero-text p:not(.role):not(.lead) { color: var(--soft); }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.15rem 1.15rem;
-  margin: 1.1rem 0 0;
-  font-size: 0.94rem;
-}
-
-/* sections: the name sits in the margin, the text beside it */
-
-section {
-  margin-top: 2.4rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--rule);
-}
-
-section > * { grid-column: 2; }
-
-section > h2 {
-  grid-column: 1;
-  grid-row: 1;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: normal;
-  font-style: italic;
-  color: var(--soft);
-}
-
-section > :last-child { margin-bottom: 0; }
-
-/* the figure runs across both columns; its legend stays in the text column */
-
-figure {
-  grid-column: 1 / -1;
-  margin: 0.9rem 0 1.5rem;
-}
-
-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-figcaption {
-  margin: 0.9rem 0 0 calc(var(--margin) + var(--gap));
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--soft);
-}
-figcaption b { color: var(--ink); }
-
-/* the figure is drawn on white, so in dark mode it gets a sheet of paper */
-@media (prefers-color-scheme: dark) {
-  figure picture {
-    display: block;
-    padding: 0.9rem;
-    background: #fff;
-    border-radius: 3px;
-  }
-  .portrait { filter: brightness(0.92); }
-}
-
-/* lists */
-
-ol, ul {
-  margin: 0;
+  gap: 0.5rem;
+  margin: 1.7rem 0 0;
   padding: 0;
   list-style: none;
 }
-
-.papers li { margin-bottom: 1rem; }
-.papers li:last-child { margin-bottom: 0; }
-.papers .title,
-.papers .by,
-.papers .venue { display: block; }
-.papers .by,
-.papers .venue {
-  font-size: 0.92rem;
-  color: var(--soft);
-}
-.papers .by b {
-  font-weight: normal;
+.links a,
+.actions a {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.16em;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+.links a:hover,
+.actions a:hover { border-color: var(--accent); color: var(--accent); }
+.links a.primary { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.links a.primary:hover { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+
+.portrait {
+  display: block;
+  width: 15.5rem;
+  height: auto;
+  border-radius: 1.75rem;
+  box-shadow: var(--shadow);
 }
 
-.dated li {
-  display: grid;
-  grid-template-columns: 5.4rem minmax(0, 1fr);
-  column-gap: 1rem;
-  margin-bottom: 0.45rem;
+/* ---------- research overview: four layers, each seen through a slanted band */
+
+.lens { margin: 0 0 4rem; }
+
+.lens-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.25rem;
+  margin-bottom: 1.1rem;
 }
-.dated li:last-child { margin-bottom: 0; }
-.dated .when {
+.lens-head h2,
+.lens-head p { margin: 0; }
+.lens-head p { color: var(--soft); }
+
+.lens-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+.lens-steps button {
+  padding: 0.6rem 0.85rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.lens-steps button:hover { border-color: var(--accent); }
+.lens-steps button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.lens-steps span { display: block; }
+.lens-steps .num {
+  margin-bottom: 0.15rem;
+  font: 500 0.72rem var(--mono);
+  color: var(--accent);
+}
+.lens-steps .name { font-weight: 600; }
+.lens-steps .by { font-size: 0.84rem; color: var(--soft); }
+
+.lens-view {
+  --b1: 25%;
+  --b2: 50%;
+  --b3: 75%;
+  --slant: 3%;
+  position: relative;
+  aspect-ratio: 960 / 420;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #06050a;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  isolation: isolate;
+}
+/* before the script marks the view ready, the stain covers everything */
+.js .lens-view:not(.ready) { --b1: 104%; --b2: 104%; --b3: 104%; }
+
+.lens-defs { position: absolute; }
+.lens-view .layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lens-view .l0 { filter: var(--stain); }
+.lens-view .l1 { clip-path: polygon(calc(var(--b1) + var(--slant)) 0, 200% 0, 200% 100%, calc(var(--b1) - var(--slant)) 100%); }
+.lens-view .l2 { clip-path: polygon(calc(var(--b2) + var(--slant)) 0, 200% 0, 200% 100%, calc(var(--b2) - var(--slant)) 100%); }
+.lens-view .l3 { clip-path: polygon(calc(var(--b3) + var(--slant)) 0, 200% 0, 200% 100%, calc(var(--b3) - var(--slant)) 100%); }
+
+.edge {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0.92;
+  pointer-events: none;
+}
+.e1 { clip-path: polygon(calc(var(--b1) + var(--slant) - 1px) 0, calc(var(--b1) + var(--slant) + 1px) 0, calc(var(--b1) - var(--slant) + 1px) 100%, calc(var(--b1) - var(--slant) - 1px) 100%); }
+.e2 { clip-path: polygon(calc(var(--b2) + var(--slant) - 1px) 0, calc(var(--b2) + var(--slant) + 1px) 0, calc(var(--b2) - var(--slant) + 1px) 100%, calc(var(--b2) - var(--slant) - 1px) 100%); }
+.e3 { clip-path: polygon(calc(var(--b3) + var(--slant) - 1px) 0, calc(var(--b3) + var(--slant) + 1px) 0, calc(var(--b3) - var(--slant) + 1px) 100%, calc(var(--b3) - var(--slant) - 1px) 100%); }
+
+.tag {
+  position: absolute;
+  top: 0.65rem;
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.4rem;
+  background: rgb(12 11 16 / 0.62);
+  color: #fff;
+  font: 600 0.7rem var(--mono);
+  pointer-events: none;
+}
+.t0 { left: 0.7rem; }
+.t1 { left: calc(var(--b1) + var(--slant) + 0.6rem); }
+.t2 { left: calc(var(--b2) + var(--slant) + 0.6rem); }
+.t3 { left: calc(var(--b3) + var(--slant) + 0.6rem); }
+
+.lens-view .layer,
+.lens-view .edge { transition: clip-path 0.9s var(--ease); }
+.lens-view .tag { transition: left 0.9s var(--ease); }
+
+.lens figcaption {
+  min-height: 6.6rem;
+  margin-top: 1rem;
   color: var(--soft);
-  font-variant-numeric: tabular-nums;
+  font-size: 0.97rem;
+}
+.lens figcaption p { max-width: 50rem; margin-bottom: 0.5rem; }
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+  font-size: 0.88rem;
+}
+.key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.62rem;
+  height: 0.62rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--c);
+}
+.fine { font-size: 0.82rem; color: var(--faint); }
+
+/* ---------- rows with a date on the left: background, talks */
+
+.rows,
+.pubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.rows li,
+.pubs li {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.when {
+  font: 500 0.8rem/2.1 var(--mono);
+  color: var(--faint);
   white-space: nowrap;
 }
+.rows span + span { color: var(--soft); }
+.rows b { color: var(--ink); }
+.talks li { padding: 1.15rem 0; }
 
-footer {
-  margin-top: 2.4rem;
-  padding: 1.15rem 0 0 calc(var(--margin) + var(--gap));
+/* ---------- research: one project per row, text beside its figure */
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+  align-items: center;
+  gap: 3.5rem;
+  padding: 2.75rem 0;
   border-top: 1px solid var(--rule);
-  font-size: 0.85rem;
-  color: var(--soft);
 }
-footer p { margin: 0; }
+.project.plain { grid-template-columns: minmax(0, 42rem); }
+.project-text p { color: var(--soft); }
+.project-text h3 + p { margin-top: 0.8rem; }
 
-/* narrow screens: one column, small photo beside the name */
-
-@media (max-width: 44rem) {
-  html { font-size: 106.25%; }
-  .page { padding: 1.75rem 1.15rem 2.5rem; }
-  .intro, section { display: block; }
-  .portrait {
-    float: right;
-    width: 5.6rem;
-    margin: 0.2rem 0 0.6rem 1rem;
-  }
-  h1 { font-size: 1.8rem; }
-  section > h2 { margin-bottom: 0.6rem; }
-  figcaption, footer { margin-left: 0; padding-left: 0; }
-  figure img { max-width: 28rem; }
-  .dated li { grid-template-columns: 4.9rem minmax(0, 1fr); column-gap: 0.75rem; }
+.meta {
+  margin: 0 0 0.5rem;
+  font: 500 0.78rem var(--mono);
+  color: var(--accent);
 }
+.project .meta { color: var(--accent); }
+h3 {
+  margin: 0;
+  font: 400 1.75rem/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+.project .sub {
+  margin: 0.3rem 0 1rem;
+  color: var(--ink);
+  font-size: 1.08rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.1rem 0 0;
+}
+.actions a { padding: 0.28rem 0.8rem; font-size: 0.86rem; }
+
+.project-fig {
+  padding: 1.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- publications */
+
+.pubs li { grid-template-columns: 4.5rem minmax(0, 1fr); padding: 1.3rem 0; }
+.pubs .title {
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.pubs .title:hover { color: var(--accent); }
+.pubs p { margin: 0.25rem 0 0; font-size: 0.94rem; color: var(--soft); }
+.pubs .by b { color: var(--ink); }
+.pubs .actions { margin-top: 0.7rem; }
+
+.foot {
+  width: 100%;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+  color: var(--faint);
+  font-size: 0.84rem;
+}
+.foot p {
+  margin: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- the drawings (inline SVG written by scripts/make_figure.py) */
+
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.fig text { font-family: var(--sans); font-size: 11.5px; fill: var(--soft); }
+.fig .t { font-size: 13px; fill: var(--ink); }
+.fig .x { font-size: 10px; }
+.fig .it { font-style: italic; fill: var(--ink); }
+.fig .mono { font-family: var(--mono); font-size: 10px; fill: var(--ink); }
+.fig .ln { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.fig .fr { fill: none; stroke: var(--rule); stroke-width: 0.8; }
+.fig .chipbox { fill: var(--chip); stroke: var(--rule); stroke-width: 0.8; }
+.fig .card { fill: #2b2933; stroke: var(--surface); stroke-width: 0.8; }
+.fig .stain { filter: var(--stain); }
+.plate { fill: var(--plate); }
+
+.fig .p { fill-opacity: 0.2; stroke-width: 1; }
+.fig .p-my { fill: var(--p-my); stroke: var(--p-my); }
+.fig .p-er { fill: var(--p-er); stroke: var(--p-er); }
+.fig .p-ly { fill: var(--p-ly); stroke: var(--p-ly); }
+.fig .p-fat { fill: var(--p-fat-fill); stroke: var(--p-fat); stroke-width: 1.2; }
+.fig .p-bone { fill: var(--p-bone); stroke: var(--p-bone); fill-opacity: 0.25; stroke-width: 1.2; }
+.fig .lam { fill: none; stroke: var(--p-bone); stroke-opacity: 0.5; stroke-width: 0.6; }
+.fig .art { fill: var(--art-fill); stroke: var(--art); stroke-width: 3.4; }
+.fig .art.sm { stroke-width: 2; }
+.fig .dot { fill: none; stroke-width: 6.2; stroke-linecap: round; }
+.fig .hood { fill: none; stroke-width: 1.3; stroke-dasharray: 5 3.5; }
+.fig .d-early { stroke: var(--d-early); }
+.fig .d-hspc { stroke: var(--d-hspc); }
+.fig .d-other { stroke: var(--d-other); }
+.fig .fill { stroke: none; }
+.fig .fill.d-early { fill: var(--d-early); }
+.fig .fill.d-hspc { fill: var(--d-hspc); }
+.fig .fill.d-other { fill: var(--d-other); }
+
+/* layer 03 of the overview: cells outlined by type */
+.k { fill-opacity: 0.2; stroke-width: 1.6; }
+.k-tumor { fill: var(--k-tumor); stroke: var(--k-tumor); }
+.k-t { fill: var(--k-t); stroke: var(--k-t); }
+.k-b { fill: var(--k-b); stroke: var(--k-b); }
+.k-mac { fill: var(--k-mac); stroke: var(--k-mac); }
+.kf { fill: none; stroke: var(--k-fib); stroke-width: 5.8; stroke-linecap: round; }
+.kf2 { fill: none; stroke: var(--plate); stroke-width: 3; stroke-linecap: round; }
+.kv { fill: none; stroke: var(--k-ves); stroke-width: 3; }
+
+/* layer 04: the same cells colored by neighborhood */
+.nb { stroke: none; }
+.nbs { fill: none; stroke-width: 5; stroke-linecap: round; }
+.under { fill-opacity: 0.16; stroke: none; }
+.nb-nest { fill: var(--nb-nest); stroke: var(--nb-nest); }
+.nb-border { fill: var(--nb-border); stroke: var(--nb-border); }
+.nb-agg { fill: var(--nb-agg); stroke: var(--nb-agg); }
+.nb-peri { fill: var(--nb-peri); stroke: var(--nb-peri); }
+.nb-stroma { fill: var(--nb-stroma); stroke: var(--nb-stroma); }
+.nb, .under { stroke: none; }
+.nbs { fill: none; }
+.nbv { fill: var(--plate); stroke: var(--nb-peri); stroke-width: 3; }
+
+/* ---------- smaller screens */
+
+@media (max-width: 60rem) {
+  .project { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .project-fig { max-width: 32rem; }
+}
+
+@media (max-width: 46rem) {
+  body { font-size: 1rem; }
+  .top-in { flex-wrap: wrap; gap: 0.55rem 0.75rem; padding: 0.6rem 1.1rem; }
+  .tabs { order: 3; flex: 1 0 100%; justify-content: space-between; overflow-x: auto; }
+  .tabs a { flex: 1; padding: 0.34rem 0.5rem; text-align: center; }
+  main { padding: 0 1.1rem 3rem; }
+  .foot { padding: 0 1.1rem 2rem; }
+
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2rem 0 2.5rem; }
+  .portrait { order: -1; width: 7.5rem; border-radius: 1.3rem; }
+  .lead { font-size: 1.1rem; }
+  .panel-head { padding: 2rem 0 1.5rem; }
+
+  .lens-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lens-view { --slant: 5%; aspect-ratio: 4 / 3; border-radius: 1rem; }
+  .lens figcaption { min-height: 9.5rem; }
+
+  .rows li,
+  .pubs li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .when { line-height: 1.6; }
+  .project { padding: 2.25rem 0; }
+  .project-fig { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- on paper every section prints, one after another */
 
 @media print {
-  html { font-size: 10.5pt; }
-  .page { max-width: none; padding: 0; }
+  .top, .lens-steps, .fine { display: none; }
+  .js .panel { display: block; }
+  .project, .rows li, .pubs li { break-inside: avoid; }
   a { color: inherit; }
-  section { break-inside: avoid; }
-  #research { break-inside: auto; }
 }

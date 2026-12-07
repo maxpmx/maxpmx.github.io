@@ -1,0 +1,33 @@
+/* Night colors. index.html loads this file with a media attribute:
+   "(prefers-color-scheme: dark)" for Auto, "all" for Night, "not all" for Day.
+   The palette follows a fluorescence image: near-black ground, GFP green
+   for links and marks, magenta on hover. */
+
+:root {
+  --bg: #0b0a0f;
+  --surface: #15141b;
+  --ink: #edebf4;
+  --soft: #a5a2b3;
+  --faint: #77748a;
+  --rule: #27252f;
+  --accent: #7beeb0;
+  --accent-soft: #12261d;
+  --hot: #ff7ac8;
+  --shadow: 0 0 0 1px rgb(255 255 255 / 0.03), 0 24px 60px -24px rgb(0 0 0 / 0.9);
+  --stain: brightness(0.8) saturate(0.92);
+
+  --plate: #0f0e15;
+  --chip: #1d1b25;
+  --k-tumor: #ff6fb5; --k-t: #4dffa0; --k-b: #ffd23f; --k-mac: #ff9a4d; --k-fib: #77748a; --k-ves: #5cd4ff;
+  --nb-nest: #c8508f; --nb-border: #dd883c; --nb-agg: #2faa86; --nb-peri: #4f88dc; --nb-stroma: #4d4a5c;
+  --p-my: #5fb4f0; --p-er: #ff8257; --p-ly: #4fd69a; --p-fat: #e3b23c; --p-fat-fill: #e3b23c; --p-bone: #9499ad;
+  --d-early: #7ea2ff; --d-hspc: #ff6fb5; --d-other: #3b3846; --art: #ff7a8a; --art-fill: #2a1418;
+
+  color-scheme: dark;
+}
+
+.portrait { filter: brightness(0.94); }
+
+/* the overview sits on a faint green glow, like a lit slide in a dark room */
+.lens-view { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 30px 80px -30px rgb(60 255 160 / 0.22); }
+.edge { opacity: 0.8; }
